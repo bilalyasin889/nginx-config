@@ -1,0 +1,10 @@
+version: 0.0
+os: linux
+files:
+  - source: reverse-proxy.conf
+    destination: /etc/nginx/sites-available/
+hooks:
+  AfterInstall:
+    - location: scripts/setup_nginx.sh
+      timeout: 60
+      runas: root
